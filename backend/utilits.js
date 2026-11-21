@@ -11,7 +11,7 @@ export function readBody(req) {
   });
 }
 
-export class Responce {
+export class Response {
   constructor(body = {}, status, headers = { "Content-Type": "application/json" }) {
     this.body = body
     this.status = status

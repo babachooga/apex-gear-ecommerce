@@ -1,7 +1,8 @@
 import http from "node:http";
 import pg from "pg";
+import "dotenv/config";
 
-import { postRoutes } from "./postRoutes/postRoutes.js";
+import { postRoutes } from "./routes/postRoutes.js";
 import { readBody } from "./utilits.js";
 
 const BASE_URL = `http://localhost:${process.env.SERVER_PORT}`;
@@ -15,15 +16,17 @@ export const pool = new pg.Pool({
 });
 
 const methodAdapter = {
-  POST: async (req, res, url) => {
-    const body = readBody(req);
-    const [_, route] = url.pathname.split("/");
-    const adapter = postRoutes[route] ?? postRoutes.unknown
-
-    const responce = adapter(body, res)
+  POST: async (req, res, url, route) => {
+    const body = await readBody(req); //Чтение тела возвращает промич
+    const adapter = postRoutes[route] ?? postRoutes.unknown;
+    const respond = await adapter(req, body);
+    respond.send(res);
   },
-  GET: async (req, res, url) => {},
-  UNKNOWN: async (req, res, url) => {
+  GET: async (req, res, url, route) => {
+    res.statusCode = 200;
+    res.end("Get method");
+  },
+  UNKNOWN: async (req, res, url, route) => {
     res.statusCode = 405;
     res.end("Method not allowed");
   },
@@ -31,8 +34,8 @@ const methodAdapter = {
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, BASE_URL);
+  const [_, route] = url.pathname.split("/");
   const handlerFn = methodAdapter[req.method] ?? methodAdapter.UNKNOWN;
-  respond(req, res, url);
+  handlerFn(req, res, url, route);
 });
-
 server.listen(process.env.SERVER_PORT);
