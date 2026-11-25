@@ -1,4 +1,4 @@
-import { pool } from "../server.js";
+import { postgres } from "../database/database.js";
 import { Response } from "../utilits.js";
 import { paginationSkip } from "../pagination/pagination.js";
 
@@ -8,8 +8,8 @@ const getProducts = async (offset, limit) => {
   const sqlProducts = "SELECT * FROM products OFFSET $1 LIMIT $2;";
   const sqlCount = "SELECT COUNT(*) FROM products;";
 
-  const queryProducts = await pool.query(sqlProducts, [offset, limit]);
-  const queryCount = await pool.query(sqlCount);
+  const queryProducts = await postgres.query(sqlProducts, [offset, limit]);
+  const queryCount = await postgres.query(sqlCount);
 
   return { ...queryCount.rows[0], products: queryProducts.rows}
 };
@@ -17,19 +17,19 @@ const getProductsBycategory = async (categoryId, offset, limit) => {
   const sqlProducts = "SELECT * FROM products WHERE id_category = $1 OFFSET $2 LIMIT $3;";
   const sqlCount = "SELECT COUNT(*) FROM products WHERE id_category = $1;"
 
-  const queryProducts = await pool.query(sqlProducts, [categoryId, offset, limit]);
-  const queryCount = await pool.query(sqlCount, [categoryId]);
+  const queryProducts = await postgres.query(sqlProducts, [categoryId, offset, limit]);
+  const queryCount = await postgres.query(sqlCount, [categoryId]);
 
   return {...queryCount.rows[0], products: queryProducts.rows};
 };
 const getProduct = async (id) => {
   const sql = "SELECT * FROM products WHERE id = $1;";
-  const query = await pool.query(sql, [id]);
+  const query = await postgres.query(sql, [id]);
   return { products: query.rows };
 };
 const getCategories = async () => {
   const sql = "SELECT * FROM categories;"
-  const query = await pool.query(sql)
+  const query = await postgres.query(sql)
   return { categories: query.rows }
 }
 
