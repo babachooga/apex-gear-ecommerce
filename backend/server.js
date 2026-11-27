@@ -1,9 +1,9 @@
 import http from "node:http";
 import "dotenv/config";
-import { getRoutes } from "./routes/getRoutes.js";
+import { getRoutes } from "./routes/GET/getRoutes.js";
 import { postMapping } from "./routes/POST/postMapping.js";
 
-import { readBody} from "./utilits.js";
+import { readBody } from "./utilits.js";
 
 const BASE_URL = `http://localhost:${process.env.SERVER_PORT}`;
 
@@ -23,7 +23,7 @@ const methodAdapter = {
   GET: async (req, res, url, route) => {
     const [_, __, id] = url.pathname.split("/");
     const adapter = getRoutes[route] ?? getRoutes.unknown;
-    const respond = await adapter(url, id);
+    const respond = await adapter(req, url, id);
     respond.send(res);
   },
   UNKNOWN: async (req, res, url, route) => {

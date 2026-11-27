@@ -13,7 +13,12 @@ export const registerUser = async (login, password) => {
 };
 
 export const addProductToBasket = async (id_user, id_product) => {
-  const sql = "INSERT INTO baskets (id_user, id_product) VALUES ($1, $2) RETURNING id_user, id_product, quantity;";
+  const sql = `
+  INSERT INTO baskets (id_user, id_product)
+  VALUES ($1, $2)
+  ON CONFLICT (id_user, id_product)
+  DO UPDATE SET quantity = baskets.quantity + 1
+  RETURNING id_user, id_product, quantity;`;
   const query = await postgres.query(sql, [id_user, id_product]);
   return query.rows[0];
 };
