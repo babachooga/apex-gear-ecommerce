@@ -34,11 +34,10 @@ export const getCategories = async () => {
 
 export const getUserBasket = async (usedId) => {
   const sql =
-   `SELECT p.id, p.name,  p.brand, p.color, p.weight, p.price, c.category, b.quantity FROM baskets b
+   `SELECT p.id, p.name, p.brand, p.color, p.weight, p.price, c.category, b.quantity FROM baskets b
     JOIN products p ON b.id_product = p.id
     JOIN categories c ON c.id = p.id_category
     WHERE b.id_user = $1;`
   const query = await postgres.query(sql, [usedId]);
   return query.rows
 };
-// Начинаем делать get basket пользователь передает токен и получает свою коризну.
