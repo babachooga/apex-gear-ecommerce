@@ -1,9 +1,9 @@
 import * as post from "../POST/postRoutes.js";
 import { verifyJWT, createJWT } from "../../JsonWebToken/jwt.js";
-import { makeHashAsync, checkHash } from "../../Hash/hash.js";
+import { makeHashAsync, checkHashAsync } from "../../Hash/hash.js";
 import { Response } from "../../responces_for_client/Responces/Responce.js";
 import * as err from "../../responces_for_client/Errors/error.js";
-import { loginPasswordScheme, numberScheme, PASSWORD_MIN, LOGIN_MIN } from "./postSchemes.js";
+import { loginPasswordScheme, numberScheme, PASSWORD_MIN, LOGIN_MIN } from "../POST/postShemes.js";
 import { extractToken } from "../../utilits.js";
 
 
@@ -14,20 +14,21 @@ async function login (req, body, url) {
   if (!isValidData) {
     throw new err.ClientError(400, "Invalid data");
   }
-
   const user = await post.loginUser(login);
-  const isOwner = checkHash(password, user.password);
-
-  if (!isOwner) {
-    throw new err.ClientError(401);
+  if(!user){
+    throw new err.ClientError(401, "There is no such user")
   }
+  const isOwner = await checkHashAsync(password, user.password);
+  if (!isOwner) {
+    throw new err.ClientError(401, "Wrong password");
+  }
+
   const userData = { id: user.id, role: user.role };
   const jwt = createJWT(userData, process.env.JWT_SECRET);
 
-  return new Response( 200,{},{
-      "Content-Type": "application/json",
-      Token: `${jwt}`,
-    },
+  return new Response(200, {token: jwt}, {
+      "Content-Type": "application/json"
+    }
   );
 };
 
@@ -39,8 +40,14 @@ async function registration (req, body, url){
     throw new err.ClientError(400,`Invalid data, login min ${LOGIN_MIN} password min ${PASSWORD_MIN}`);
   }
   const hash = await makeHashAsync(password);
-  const registraition = await post.registerUser(login, hash);
-  return new Response(201, registraition);
+
+  try{
+    const registraition = await post.registerUser(login, hash);
+    return new Response(201, registraition);
+  }catch(error){
+    throw new err.ClientError(400,`User with such name alredy exists`);
+  }
+  
 };
 
 async function basket (req, body, url) {

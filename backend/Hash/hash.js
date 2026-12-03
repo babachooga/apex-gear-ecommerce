@@ -12,7 +12,7 @@ export const makeHashAsync = (password) => {
   return bcrypt.hash(password, salt);
 };
 
-export const checkHash = (password, hash) => {
+export const checkHashAsync = (password, hash) => {
   return bcrypt.compare(password, hash);
 };
 

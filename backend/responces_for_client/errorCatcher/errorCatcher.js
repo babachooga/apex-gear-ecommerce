@@ -1,22 +1,15 @@
-export const errorChatcher = (instance, defaultErr = null) => (error) =>{
-    if(error instanceof instance){
-        return error.report()
-    }else{
-        console.log(error)
-        return defaultErr.report()
-    }
-}
-
 import { Response } from "../Responces/Responce.js"
 
-export const asyncSafeExecutor = (instance, defaultError) => (callback, ...params) => {
+export const asyncSafeExecutor =  (instance, defaultError) => async (callback, ...params) => {
     try{
-        return callback.call(null,...params);
+        const responce = await callback.call(null,...params);
+        return responce
     }catch(error){
         if(error instanceof instance){
             const data = error.report()
-            return new Response(data.status,data.body,data.headers);
+            return new Response(data.status, data.body, data.headers);
         }
+        console.log(error)
         return defaultError
     }
 }

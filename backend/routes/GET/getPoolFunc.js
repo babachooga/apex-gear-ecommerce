@@ -29,15 +29,15 @@ export const getProduct = async (id) => {
 export const getCategories = async () => {
   const sql = "SELECT * FROM categories;";
   const query = await postgres.query(sql);
-  return { categories: query.rows };
+  return query.rows;
 };
 
-export const getUserBasket = async (usedId) => {
+export const getUserBasket = async (userId) => {
   const sql =
-   `SELECT p.id, p.name, p.brand, p.color, p.weight, p.price, c.category, b.quantity FROM baskets b
+   `SELECT p.id, p.name, p.brand, p.description, p.color, p.weight, p.price, c.category, b.quantity FROM baskets b
     JOIN products p ON b.id_product = p.id
     JOIN categories c ON c.id = p.id_category
     WHERE b.id_user = $1;`
-  const query = await postgres.query(sql, [usedId]);
+  const query = await postgres.query(sql, [userId]);
   return query.rows
 };
