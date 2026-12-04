@@ -51,7 +51,7 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, BASE_URL);
   const [_, route] = url.pathname.split("/");
   const handlerFn = methodAdapter[req.method] ?? methodAdapter.UNKNOWN;
-  res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:3000");
+  res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   handlerFn(req, res, url, route);
