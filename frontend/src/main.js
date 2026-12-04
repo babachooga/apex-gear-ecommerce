@@ -9,16 +9,16 @@ const $appBody = document.getElementById("app-body");
 
 const hashRouter = {
   notFound: (url) => {
-    updataApp($appBody, "page not found");
+    alert(404, "not found");
   },
   login: (url) => {
-    updataApp($appBody, createFormSection);
+    updataApp($appBody, createFormSection());
   },
   categories: (url) => {
-    updataApp($appBody, createCategorySection);
+    updataApp($appBody, createCategorySection());
   },
   catalog: (url) => {
-    updataApp($appBody, createCatalogSection);
+    updataApp($appBody, createCatalogSection(url));
   },
 };
 
@@ -28,14 +28,13 @@ $appHead.append($header);
 
 async function updataApp(container, sectionCreation) {
   container.innerHTML = "";
-  container.append(await sectionCreation());
+  container.append(await sectionCreation);
 }
 
 window.addEventListener("hashchange", async () => {
-  const queryString = `/${location.hash.slice(1)}`;
-  const url = new URL(`${BASE_URL}${queryString}`);
-  const route = url.pathname.slice(1);
+  const url = new URL(`${BASE_URL}${location.hash.replace("#","/")}`)
+  const route = url.pathname.slice(1)
 
-  const fn = hashRouter[route] ?? hashRouter.notFound;
-  fn();
+  const mapping = hashRouter[route] ?? mapping.notFound
+  mapping(url)
 });

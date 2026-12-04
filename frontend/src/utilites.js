@@ -4,7 +4,7 @@ export const createListOfElements = (array, callback = (value) => value) => {
   array.forEach((element) => {
     const $result = callback(element);
     const $li = document.createElement("li");
-    $li.append($result)
+    $li.append($result);
     $list.append($li);
   });
 
@@ -16,4 +16,9 @@ export const createLink = (href, text) => {
   $link.href = `${href}`;
   $link.innerText = text;
   return $link;
+};
+
+export const getNumberIfValid = (num, defaultNumber = 1) => {
+  const toNumber = +num
+  return Number.isInteger(toNumber) ? toNumber: defaultNumber
 };

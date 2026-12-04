@@ -1,0 +1,22 @@
+.catalog__showcase > ul{
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.catalog__showcase > ul > li{
+    border: 1px solid black;
+    padding: 0.5rem;
+}
+.catalog__pagination{
+    position: fixed;
+    left: 50%;
+    bottom: 3rem;
+    transform: translateX(-50%);
+    background-color: #333;
+    padding: 1rem;
+}
+.catalog__pagination > ul{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
