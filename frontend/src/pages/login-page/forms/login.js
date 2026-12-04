@@ -1,9 +1,16 @@
 export const createLoginForm = (apiRequest, responseHandler) => {
   const $form = document.createElement("form");
 
+  const $title = document.createElement("h2")
+  $title.innerText = "User login"
+
+  const $loginLabel = document.createElement("label");
+  $loginLabel.innerText = "Login"
   const $loginInput = document.createElement("input");
   $loginInput.id = "log-login-input";
 
+  const $passwordLabel = document.createElement("label");
+  $passwordLabel.innerText = "Password"
   const $passwordInput = document.createElement("input");
   $passwordInput.id = "log-password-input";
 
@@ -11,7 +18,10 @@ export const createLoginForm = (apiRequest, responseHandler) => {
   $submitButton.type = "submit";
   $submitButton.textContent = "Log in";
 
-  $form.append($loginInput, $passwordInput, $submitButton);
+
+  $loginLabel.append($loginInput)
+  $passwordLabel.append($passwordInput)
+  $form.append($title, $loginLabel, $passwordLabel, $submitButton);
 
   $form.addEventListener("submit", async (event) => {
     event.preventDefault();

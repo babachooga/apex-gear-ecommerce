@@ -26,11 +26,24 @@ const successActions = {
   },
 };
 
-export function createLoginPage() {
-  const $title = document.createElement("h1");
-  $title.textContent = "Login page";
+export function createFormSection() {
+  const $section = document.createElement("section");
+  $section.className = "login-section";
+  const $container = document.createElement("div");
+  $container.className = "container login-section__container";
+
+  const $form = createLogAndRegForm();
+
+  $section.append($container);
+  $container.append($form);
+
+  return $section;
+}
+
+export function createLogAndRegForm() {
   const $formContainer = document.createElement("div");
-  $formContainer.className = "login-form__container";
+  $formContainer.className = "login-form";
+
   const $errorContainer = document.createElement("div");
 
   const showError = createAndPushError($errorContainer);
@@ -38,10 +51,16 @@ export function createLoginPage() {
 
   let $form = formMapping.login(apiMapping.login, hander);
 
+  const $buttonContainer = document.createElement("div");
+  $buttonContainer.className = "auth-button-container";
+
   const $registrationButton = document.createElement("button");
+  $registrationButton.className = "auth-button-switch button";
   $registrationButton.dataset.type = "registration";
   $registrationButton.textContent = "Register";
+
   const $loginButton = document.createElement("button");
+  $loginButton.className = "auth-button-switch button";
   $loginButton.dataset.type = "login";
   $loginButton.textContent = "Log in";
 
@@ -58,17 +77,12 @@ export function createLoginPage() {
     const newResponceHander = responseHandler(showError, successAction);
     const $newForm = formMapping[typeForm](apiForm, newResponceHander);
 
-    $form.replaceWith($newForm)
-    $form = $newForm
+    $form.replaceWith($newForm);
+    $form = $newForm;
   });
 
-  $formContainer.append(
-    $title,
-    $errorContainer,
-    $form,
-    $registrationButton,
-    $loginButton,
-  );
+  $buttonContainer.append($loginButton, $registrationButton);
+  $formContainer.append($buttonContainer, $errorContainer, $form);
 
   return $formContainer;
 }
