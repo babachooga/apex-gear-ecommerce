@@ -3,7 +3,8 @@ import { verifyJWT, createJWT } from "../../JsonWebToken/jwt.js";
 import { makeHashAsync, checkHashAsync } from "../../Hash/hash.js";
 import { Response } from "../../responces_for_client/Responces/Responce.js";
 import * as err from "../../responces_for_client/Errors/error.js";
-import { loginPasswordScheme, numberScheme, PASSWORD_MIN, LOGIN_MIN } from "../POST/postShemes.js";
+import { loginPasswordScheme, PASSWORD_MIN, LOGIN_MIN } from "../schemes/postSchemes.js";
+import { numberScheme } from "../schemes/generalSchemes.js";
 import { extractToken } from "../../utilits.js";
 
 

@@ -3,7 +3,7 @@ import { Response } from "../../responces_for_client/Responces/Responce.js"
 import { extractToken } from "../../utilits.js"
 import { verifyJWT } from "../../JsonWebToken/jwt.js"
 import * as err from "../../responces_for_client/Errors/error.js"
-import { numberScheme } from "./patchSchemes.js"
+import { numberScheme } from "../schemes/generalSchemes.js"
 
 export const patchMapping = {
     basket: async (req, body, productId) => {

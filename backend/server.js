@@ -1,25 +1,22 @@
 import http from "node:http";
 import "dotenv/config";
-import { getRoutes } from "./routes/GET/getRoutes.js";
+import { getRoutes } from "./routes/GET/getMapping.js";
 import { postMapping } from "./routes/POST/postMapping.js";
-import { patchMapping } from "./routes/PATCH/patchRoutes.js";
+import { patchMapping } from "./routes/PATCH/patchMapping.js";
 
 import { readBody } from "./utilits.js";
 
 import { asyncSafeExecutor } from "./responces_for_client/errorCatcher/errorCatcher.js";
-import {
-  ServerError,
-  CustomError,
-} from "./responces_for_client/Errors/error.js";
+import {ServerError,CustomError} from "./responces_for_client/Errors/error.js";
 
-const serverError = new ServerError(500, "Seems like a problem occurred upon perfoming your request. This error might means that you could enter an invalid data, or the problem is inside the server.");
+const serverError = new ServerError(500,"Seems like a problem occurred upon perfoming your request. This error might means that you could enter an invalid data, or the problem is inside the server.");
 const asyncExecutor = asyncSafeExecutor(CustomError, serverError);
 
 const BASE_URL = `http://localhost:${process.env.SERVER_PORT}`;
 
 const methodAdapter = {
   POST: async (req, res, url, route) => {
-    const body = await readBody(req); 
+    const body = await readBody(req);
     const adapterFunc = postMapping[route] ?? postMapping.unknown;
     const respond = await asyncExecutor(adapterFunc, req, body, url);
     respond.send(res);
@@ -39,7 +36,7 @@ const methodAdapter = {
   },
   OPTIONS: (req, res) => {
     res.statusCode = 200;
-    res.end()
+    res.end();
   },
   UNKNOWN: async (req, res, url, route) => {
     res.statusCode = 405;
