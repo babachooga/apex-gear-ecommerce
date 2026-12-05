@@ -1,4 +1,4 @@
-export function createCatalogCard (product){
+export function createCatalogCard(product) {
   const $card = document.createElement("article");
   $card.classList.add("product-card");
 
@@ -14,13 +14,19 @@ export function createCatalogCard (product){
   const $weight = document.createElement("p");
   $weight.textContent = `Вес: ${product.weight} г`;
 
-  const $description = document.createElement("p");
-  $description.textContent = product.description;
-
   const $price = document.createElement("p");
   $price.textContent = `Цена: ${product.price} ₽`;
 
-  $card.append($title, $brand, $color, $weight, $description, $price);
+  const $basketButton = document.createElement("button");
+  const $imageBasket = document.createElement("img");
+  $imageBasket.src = "../frontend/src/images/catalog/icons/basket.svg";
+  $imageBasket.className = "icon"
+
+  $basketButton.dataset.productId = product.id;
+  $basketButton.textContent = "Add to basket";
+  $basketButton.append($imageBasket);
+
+  $card.append($title, $brand, $color, $weight, $price, $basketButton);
 
   return $card;
-};
+}

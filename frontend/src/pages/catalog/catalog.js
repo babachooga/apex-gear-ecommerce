@@ -3,6 +3,7 @@ import { getProducts } from "../../api/products.js";
 import { createCatalogCard } from "./catalogCard.js";
 import { createListOfElements, getNumberIfValid } from "../../utilites.js";
 import { createPaginationNavigation } from "../../components/pagination/pagination.js";
+import { catalogError } from "./catalogError.js";
 
 const handler = responseHandler(
   () => {
@@ -16,7 +17,14 @@ export async function createCatalogSection(url) {
   const response = await handler(promise);
   const page = +url.searchParams.get("page");
 
+  console.log(response)
+  const error = catalogError()
+
   const { products, count, limit } = response;
+
+  if(products.length < 1){
+    return createCatalog(error, '');
+  }
 
   const $list = createListOfElements(products, createCatalogCard);
   const $navigation = createPaginationNavigation(count, limit, page, 7);
@@ -26,6 +34,7 @@ export async function createCatalogSection(url) {
 
 function createCatalog($productList, $pagination) {
   const $section = document.createElement("section");
+  $section.className = "catalog-section"
 
   const $container = document.createElement("div");
   $container.className = "container";
@@ -34,7 +43,7 @@ function createCatalog($productList, $pagination) {
   $showcase.className = "catalog__showcase";
 
   const $pagListener = document.createElement("div");
-  $pagListener.className = "catalog__pagination";
+  $pagListener.className = "catalog__pagination"
   $pagListener.append($pagination);
 
   $pagListener.addEventListener("click", (event) => {
