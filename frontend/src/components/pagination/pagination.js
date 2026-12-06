@@ -3,12 +3,16 @@ export const getPagesQuantity = (total, limit) => {
 };
 
 export const getCurrentPages = (currentPage, buttonsToShow, pagesQuantity) => {
-  const half = Math.floor(buttonsToShow / 2); 
+  console.log(currentPage, buttonsToShow, pagesQuantity)
+  // 11 страницы
+  // хочу показать 7 кнопок
+  const half = Math.floor(buttonsToShow / 2); // 3
 
-  const a = Math.min(pagesQuantity - buttonsToShow, Math.max(1, currentPage - half)); 
-  const b = Math.max(buttonsToShow, Math.min(pagesQuantity, currentPage + half)); 
+  const a = Math.max(1, currentPage - half); // 1 - 3 = -2 = 1
+  const b = Math.min(pagesQuantity, currentPage + half); //1 + 3 = 4 = 2
 
   const pagesArray = []
+
   for (let i = a; i <= b ; i++) {
     pagesArray.push(i)
   }

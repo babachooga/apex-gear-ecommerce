@@ -8,7 +8,7 @@ export const responseHandler = (onError, onSuccess) => async (promise) => {
     return onError(bodyJSON);
 
   } catch (error) {
-    console.error(error);
+    console.log(error);
     console.log("server error");
   }
 };

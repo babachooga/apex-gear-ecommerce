@@ -18,7 +18,24 @@ export const createLink = (href, text) => {
   return $link;
 };
 
-export const getNumberIfValid = (num, defaultNumber = 1) => {
-  const toNumber = +num
-  return Number.isInteger(toNumber) ? toNumber: defaultNumber
+export function parseQuery (url) {
+  return Object.fromEntries(url.searchParams.entries())
+}
+export function buildQuery (queryStringObject) {
+  const entries = Object.entries(queryStringObject);
+
+  if (entries.length === 0) {
+    return "";
+  }
+
+  const [ param, ...params] = entries;
+
+  const first = `?${param[0]}=${param[1]}`
+
+  const rest = params.reduce((acc, [key, value]) => {
+    acc += `&${key}=${value}`;
+    return acc
+  }, "");
+
+  return first + rest
 };
