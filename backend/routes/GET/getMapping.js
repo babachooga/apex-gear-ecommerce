@@ -12,8 +12,9 @@ const PRODUCTS_PER_PAGE = 20;
 async function products(req, url, id) {
   let query;
 
-  const categoryId = +url.searchParams.get("category");
-  const page = +url.searchParams.get("page");
+  const categoryId = url.searchParams.get("category");
+  const page = Number(url.searchParams.get("page"));
+
   if(!numberScheme.isValidSync(page)){
     throw new err.ClientError(400, "invalid page value");
   }
@@ -27,10 +28,11 @@ async function products(req, url, id) {
     }
     query = await get.getProduct(num);
   } else if (categoryId) {
-    if (!numberScheme.isValidSync(categoryId)) {
+    const categoryNum = Number(categoryId)
+    if (!numberScheme.isValidSync(categoryNum)) {
       throw new err.ClientError(400, "invalid category id");
     }
-    query = await get.getProductsBycategory(categoryId, skip, PRODUCTS_PER_PAGE);
+    query = await get.getProductsBycategory(categoryNum, skip, PRODUCTS_PER_PAGE);
   } else {
     query = await get.getProducts(skip, PRODUCTS_PER_PAGE);
   }

@@ -7,7 +7,8 @@ export const getProducts = async (offset, limit) => {
   const queryProducts = await postgres.query(sqlProducts, [offset, limit]);
   const queryCount = await postgres.query(sqlCount);
 
-  return { ...queryCount.rows[0], limit: limit, products: queryProducts.rows };
+  const count = +queryCount.rows[0].count
+  return { count, limit: limit, products: queryProducts.rows };
 };
 
 export const getProductsBycategory = async (categoryId, offset, limit) => {
@@ -16,8 +17,9 @@ export const getProductsBycategory = async (categoryId, offset, limit) => {
 
   const queryProducts = await postgres.query(sqlProducts, [categoryId,offset,limit]);
   const queryCount = await postgres.query(sqlCount, [categoryId]);
-
-  return { ...queryCount.rows[0], limit: limit, products: queryProducts.rows };
+  
+  const count = +queryCount.rows[0].count
+  return { count, limit: limit, products: queryProducts.rows };
 };
 
 export const getProduct = async (id) => {
