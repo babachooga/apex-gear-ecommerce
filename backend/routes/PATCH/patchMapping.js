@@ -2,7 +2,7 @@ import * as patch from "./patchPoolFunc.js"
 import { Response } from "../../responces_for_client/Responces/Responce.js"
 import { extractToken } from "../../utilits.js"
 import { verifyJWT } from "../../JsonWebToken/jwt.js"
-import * as err from "../../responces_for_client/Errors/error.js"
+import { error }from "../../responces_for_client/Errors/error.js"
 import { numberScheme } from "../schemes/generalSchemes.js"
 
 export const patchMapping = {
@@ -14,13 +14,13 @@ export const patchMapping = {
         const newQuantity = +body.quantity
         
         if(!numberScheme.isValidSync(id_product)){
-            throw new err.ClientError(400, "product id is not defiend");
+            throw new error.ClientError(400, "product id is not defiend");
         }
         if(!numberScheme.isValidSync(newQuantity)){
-            throw new err.ClientError(400, "invalid product quantity");
+            throw new error.ClientError(400, "invalid product quantity");
         }
         if(!userObject){
-            throw new err.ClientError(401, "not authorized");
+            throw new error.ClientError(401, "not authorized");
         }
 
         const query = await patch.adjustProductAmount(userObject.id, id_product, newQuantity);

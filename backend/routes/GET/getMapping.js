@@ -1,6 +1,6 @@
 import { Response } from "../../responces_for_client/Responces/Responce.js";
 import { paginationSkip } from "../../pagination/pagination.js";
-import * as err from "../../responces_for_client/Errors/error.js";
+import {error} from "../../responces_for_client/Errors/error.js";
 import * as get from "./getPoolFunc.js";
 import { extractToken } from "../../utilits.js";
 import { verifyJWT } from "../../JsonWebToken/jwt.js";
@@ -16,7 +16,7 @@ async function products(req, url, id) {
   const page = Number(url.searchParams.get("page"));
 
   if(!numberScheme.isValidSync(page)){
-    throw new err.ClientError(400, "invalid page value");
+    throw new error.ClientError(400, "invalid page value");
   }
 
   const skip = paginationSkip(page, PRODUCTS_PER_PAGE);
@@ -24,13 +24,13 @@ async function products(req, url, id) {
   if (id) {
     const num = +id;
     if (!numberScheme.isValidSync(num)) {
-      throw new err.ClientError(400, "invalid product id");
+      throw new error.ClientError(400, "invalid product id");
     }
     query = await get.getProduct(num);
   } else if (categoryId) {
     const categoryNum = Number(categoryId)
     if (!numberScheme.isValidSync(categoryNum)) {
-      throw new err.ClientError(400, "invalid category id");
+      throw new error.ClientError(400, "invalid category id");
     }
     query = await get.getProductsBycategory(categoryNum, skip, PRODUCTS_PER_PAGE);
   } else {
@@ -47,10 +47,7 @@ async function basket(req, url, id) {
   const token = extractToken(req.headers.authorization);
   const userObject = verifyJWT(token, process.env.JWT_SECRET);
   if (!userObject) {
-    throw new err.ClientError(
-      401,
-      "No token, only authorized users can access their baskets",
-    );
+    throw new error.ClientError(401,"only authorized users can access their baskets");
   }
   const response = await get.getUserBasket(userObject.id);
   return new Response(200, response);
