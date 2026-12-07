@@ -1,46 +1,54 @@
 import { responseHandler } from "../../apiResponseHander/apiResponseHander.js";
-// import { getProducts } from "../../api/products.js";
-import { createCatalogCard } from "./catalogCard.js";
-import { createListOfElements } from "../../utilites.js";
+
+import { createCatalogCard } from "./catalogCard/catalogCard.js";
+import { createListOfElements, buildQuery, parseQuery } from "../../utilites.js";
 import { createPaginationNavigation } from "../../components/pagination/pagination.js";
 import { catalogError } from "./catalogError.js";
 
 import { schemas } from "../../Schemas/index.js";
-import { buildQuery, parseQuery } from "../../utilites.js";
 import { requestProducts } from "../../api/products.js";
-
 
 const queryStringSchema = new schemas.ObjectSchema().shape({
   page: new schemas.NumberSchema().defiend().moreThan(0).integer(),
   category: new schemas.NumberSchema().defiend().moreThan(0).integer(),
 }).objectSchema;
 
-const sanitizer = new schemas.ObjectSanitizer(queryStringSchema);
+const PAGINATION_BUTTONS = 5
+
+const categoryQuery = (url) => {
+  const sanitizer = new schemas.ObjectSanitizer(queryStringSchema);
+  const queryObject = parseQuery(url);
+  return sanitizer.filterValid(queryObject);
+};
+
+const createCatalogHash = (objectQuery) => {
+  return `#catalog${buildQuery(objectQuery)}`;
+};
 
 export async function createCatalogSection(url) {
-  const queryObject = parseQuery(url);
-  const validObject = sanitizer.filterValid(queryObject);
+  const { page = 1, ...rest } = categoryQuery(url);
+  const promise = requestProducts(buildQuery({ page, ...rest }));
 
-  const { page = 1 } = validObject;
+  const changePage = (newPage) =>{
+    location.hash = createCatalogHash( {...rest, page: newPage })
+  }
 
-  const queryString = buildQuery({ page, ...validObject });
-  const promise = requestProducts(queryString);
-
-  const onSuccess = (json) => {
+ const onSuccess = (json) => {
     const { count, limit, products } = json;
+    console.log(json)
     const $list = createListOfElements(products, createCatalogCard);
-    const $pagination = createPaginationNavigation(count, limit, Number(page), 5);
-    return createCatalog($list, $pagination);
+    const $pagination = createPaginationNavigation(count, limit, Number(page), PAGINATION_BUTTONS);
+    return createCatalog(changePage, $list, $pagination);
   };
   const onError = (json) => {
-    return createCatalog(catalogError(), "");
+     return createCatalog(()=>{}, catalogError(), "");
   };
 
-  const hander = responseHandler(onError, onSuccess)
-  return await hander(promise)
+  const handler = responseHandler(onError, onSuccess)
+  return await handler(promise);
 }
 
-function createCatalog($productList, $pagination) {
+function createCatalog(callback, $productList, $pagination) {
   const $section = document.createElement("section");
   $section.className = "catalog-section";
 
@@ -56,13 +64,10 @@ function createCatalog($productList, $pagination) {
 
   $pagListener.addEventListener("click", (event) => {
     const page = event.target.dataset.page;
-    if (!page) {
-      return;
+    if(!event.target.dataset.page){
+      return 
     }
-    const url = new URL(`${location.origin}` + `${location.hash.replace("#","/")}`)
-    const object = parseQuery(url)
-    const objectQuery = {...object, page: Number(page)}
-    location.hash = `#catalog${buildQuery(objectQuery)}`;
+    callback(Number(page))
   });
 
   $showcase.append($pagListener);

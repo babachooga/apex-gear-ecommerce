@@ -1,15 +1,15 @@
+import { createPaginationButton } from "./button.js";
+import { createListOfElements } from "../../utilites.js";
+
 export const getPagesQuantity = (total, limit) => {
   return Math.ceil(total / limit);
 };
 
-export const getCurrentPages = (currentPage, buttonsToShow, pagesQuantity) => {
-  console.log(currentPage, buttonsToShow, pagesQuantity)
-  // 11 страницы
-  // хочу показать 7 кнопок
-  const half = Math.floor(buttonsToShow / 2); // 3
+export const getCurrentPages = (currentPage, buttonsToShow, pagesQuantity) => { // 1 5 11
+  const half = Math.floor(buttonsToShow / 2); 
 
-  const a = Math.max(1, currentPage - half); // 1 - 3 = -2 = 1
-  const b = Math.min(pagesQuantity, currentPage + half); //1 + 3 = 4 = 2
+  const a = Math.max(1, currentPage - half); 
+  const b = Math.min(pagesQuantity, currentPage + half); 
 
   const pagesArray = []
 
@@ -19,8 +19,6 @@ export const getCurrentPages = (currentPage, buttonsToShow, pagesQuantity) => {
   return pagesArray
 };
 
-import { createPaginationButton } from "./button.js";
-import { createListOfElements } from "../../utilites.js";
 
 export const createPaginationNavigation = (total, limit, current, buttonToShow) =>{ 
     const totalPages = getPagesQuantity(total, limit)
