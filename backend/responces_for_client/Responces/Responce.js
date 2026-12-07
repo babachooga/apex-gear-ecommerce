@@ -1,5 +1,5 @@
 export class Response {
-  constructor(status, body = {},headers = { "Content-Type": "application/json" }) {
+  constructor(status, body = {}, headers = { "Content-Type": "application/json" }) {
     this.body = body;
     this.status = status;
     this.headers = headers;
