@@ -1,78 +1,81 @@
 import { responseHandler } from "../../apiResponseHander/apiResponseHander.js";
-
-import { createCatalogCard } from "./catalogCard/catalogCard.js";
-import { createListOfElements, buildQuery, parseQuery } from "../../utilites.js";
-import { createPaginationNavigation } from "../../components/pagination/pagination.js";
-import { catalogError } from "./catalogError.js";
-
-import { schemas } from "../../Schemas/index.js";
+import { productsSanitizer } from "../../api/products.js";
 import { requestProducts } from "../../api/products.js";
 
-const queryStringSchema = new schemas.ObjectSchema().shape({
-  page: new schemas.NumberSchema().defiend().moreThan(0).integer(),
-  category: new schemas.NumberSchema().defiend().moreThan(0).integer(),
-}).objectSchema;
+import { createCatalogCard } from "./catalogCard/catalogCard.js";
+import { catalogError } from "./catalogError.js";
 
-const PAGINATION_BUTTONS = 5
+import { createPaginationNavigation } from "../../components/pagination/pagination.js";
+import { createPaginationButton } from "../../components/pagination/button.js";
 
-const categoryQuery = (url) => {
-  const sanitizer = new schemas.ObjectSanitizer(queryStringSchema);
-  const queryObject = parseQuery(url);
-  return sanitizer.filterValid(queryObject);
-};
+import { createListOfElements, buildQuery, parseQuery } from "../../utilites.js";
 
-const createCatalogHash = (objectQuery) => {
-  return `#catalog${buildQuery(objectQuery)}`;
+const PAGINATION_BUTTONS = 5;
+
+const events = {
+  onAddToBasket: (id) => {},
+  onNextPage: (page) => {
+    const [route, query] = location.hash.split("?");
+    const object = parseQuery(`?${query}`);
+    const string = buildQuery({...object, page})
+    location.hash = `${route}${string}`
+  },
 };
 
 export async function createCatalogSection(url) {
-  const { page = 1, ...rest } = categoryQuery(url);
+  const queryObject = parseQuery(url.search);
+  const validQueryObject = productsSanitizer.filterValid(queryObject); 
+  const { page = 1, ...rest } = validQueryObject;
   const promise = requestProducts(buildQuery({ page, ...rest }));
 
-  const changePage = (newPage) =>{
-    location.hash = createCatalogHash( {...rest, page: newPage })
-  }
 
- const onSuccess = (json) => {
-    const { count, limit, products } = json;
-    console.log(json)
-    const $list = createListOfElements(products, createCatalogCard);
-    const $pagination = createPaginationNavigation(count, limit, Number(page), PAGINATION_BUTTONS);
-    return createCatalog(changePage, $list, $pagination);
-  };
   const onError = (json) => {
-     return createCatalog(()=>{}, catalogError(), "");
+    alert("something went wrong...")
+  };
+  const onSuccess = (json) => {
+    const { count, limit, products } = json;
+    const nigation = createPaginationNavigation(count, limit, page, PAGINATION_BUTTONS);
+    return createCatalog(events, products, nigation);
   };
 
-  const handler = responseHandler(onError, onSuccess)
+  const handler = responseHandler(onError, onSuccess);
   return await handler(promise);
 }
 
-function createCatalog(callback, $productList, $pagination) {
+function createCatalog(events = {}, products = [], pagination = []) {
+  const { onAddToBasket, onNextPage } = events
+
   const $section = document.createElement("section");
   $section.className = "catalog-section";
 
   const $container = document.createElement("div");
   $container.className = "container";
 
-  const $showcase = document.createElement("div");
-  $showcase.className = "catalog__showcase";
+  try {
+    const $showcase = createListOfElements(products, createCatalogCard);
+    const $pagination = createListOfElements(pagination, createPaginationButton);
 
-  const $pagListener = document.createElement("div");
-  $pagListener.className = "catalog__pagination";
-  $pagListener.append($pagination);
+    $showcase.addEventListener("click", (event) => {
+      const productId = event.target.dataset.productId
+      if(!productId){
+        return
+      }
+      onAddToBasket(Number(productId))
+    });
+    $pagination.addEventListener("click", (event) => {
+      const page = event.target.dataset.page
+      if(!page){
+        return 
+      }
+      onNextPage(Number(page))
+    });
 
-  $pagListener.addEventListener("click", (event) => {
-    const page = event.target.dataset.page;
-    if(!event.target.dataset.page){
-      return 
-    }
-    callback(Number(page))
-  });
+    $container.append($showcase, $pagination);
+  } catch {
+    const $error = catalogError();
+    $container.append($error);
+  }
 
-  $showcase.append($pagListener);
-  $showcase.append($productList);
-  $container.append($showcase);
   $section.append($container);
 
   return $section;

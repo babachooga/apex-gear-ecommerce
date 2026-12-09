@@ -35,7 +35,6 @@ async function updataApp(container, sectionCreation) {
 
 window.addEventListener("hashchange", async () => {
   const url = new URL(`${location.origin}${location.hash.replace("#", "/")}`);
-
   const route = url.pathname.slice(1);
   const mapping = hashRouter[route] ?? hashRouter.notFound;
   mapping(url);

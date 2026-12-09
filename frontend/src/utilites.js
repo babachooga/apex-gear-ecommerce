@@ -18,24 +18,30 @@ export const createLink = (href, text) => {
   return $link;
 };
 
-export function parseQuery (url) {
-  return Object.fromEntries(url.searchParams.entries())
+export function parseQuery(queryString) {
+  const array = queryString.replace("?", "").split("&");
+  return array.reduce((acc, string) => {
+    const [key, value] = string.split("=");
+    acc[key] = value
+    return acc
+  }, {});
 }
-export function buildQuery (queryStringObject) {
+
+export function buildQuery(queryStringObject) {
   const entries = Object.entries(queryStringObject);
 
   if (entries.length === 0) {
     return "";
   }
 
-  const [ param, ...params] = entries;
+  const [param, ...params] = entries;
 
-  const first = `?${param[0]}=${param[1]}`
+  const first = `?${param[0]}=${param[1]}`;
 
   const rest = params.reduce((acc, [key, value]) => {
     acc += `&${key}=${value}`;
-    return acc
+    return acc;
   }, "");
 
-  return first + rest
-};
+  return first + rest;
+}
