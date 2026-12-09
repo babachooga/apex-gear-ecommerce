@@ -1,23 +1,19 @@
 export class ObjectSanitizer {
-  constructor(objectSchema) {
-    this.objectSchema = objectSchema;
+  constructor(object) {
+    this.object = object;
   }
   filterValid(object) {
     const entries = Object.entries(object);
-    
-    const validatedObject = {} 
-    
-    for (const [key, value] of entries) {
-      const schema = this.objectSchema[key];
+    const shape = this.object.getShape();
 
-      if (!schema) {
-        continue
+    return entries.reduce((acc, [key, value]) => {
+      const schema = shape[key];
+      if (schema) {
+        if (schema.isValid(value)) {
+          acc[key] = value;
+        }
+        return acc;
       }
-      if (schema.isValid(value)) {
-        validatedObject[key] = value
-      }
-    }
-    
-    return validatedObject;
+    }, {});
   }
 }

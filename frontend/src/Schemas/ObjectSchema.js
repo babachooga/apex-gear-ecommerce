@@ -6,6 +6,9 @@ export class ObjectSchema extends Schema {
     this.objectSchema = object;
     return this;
   }
+  getShape(){
+    return this.objectSchema
+  }
   isValid(object) {
     const entries = Object.entries(object);
     for (const [key, value] of entries) {
