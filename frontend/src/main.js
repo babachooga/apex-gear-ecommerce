@@ -1,11 +1,21 @@
 import { createFormSection } from "./pages/login-page/loginPage.js";
 import { createCategorySection } from "./pages/category-page/categoryPage.js";
 import { createCatalogSection } from "./pages/catalog/catalog.js";
+import { createServerErrorPage } from "./pages/serverError-page/serverErrorPage.js";
 import { notFoundPage } from "./pages/notFound-page/notFoundPagge.js";
+
 import { createHeader } from "./components/header/header.js";
+
+import { promiseHanlder } from "./apiResponseHander/apiResponseHander.js";
+
+import { updataApp } from "./utilites.js";
 
 const $appHead = document.getElementById("app-head");
 const $appBody = document.getElementById("app-body");
+
+export const handlerPromise = promiseHanlder(() =>
+  updataApp($appBody, createServerErrorPage()),
+);
 
 const $header = createHeader([
   { name: "login", icon: "../frontend/src/images/header/icons/login.svg" },
@@ -27,11 +37,6 @@ const hashRouter = {
     updataApp($appBody, createCatalogSection(url));
   },
 };
-
-async function updataApp(container, sectionCreation) {
-  container.innerHTML = "";
-  container.append(await sectionCreation);
-}
 
 window.addEventListener("hashchange", async () => {
   const url = new URL(`${location.origin}${location.hash.replace("#", "/")}`);

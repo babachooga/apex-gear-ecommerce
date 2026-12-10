@@ -1,3 +1,8 @@
+export async function updataApp(container, sectionCreation) {
+  container.innerHTML = "";
+  container.append(await sectionCreation);
+}
+
 export const createListOfElements = (array, callback = (value) => value) => {
   const $list = document.createElement("ul");
 
