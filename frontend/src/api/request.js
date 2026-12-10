@@ -4,7 +4,7 @@ export const fetchRequest = async (method, path = "", headers = {}, body = null)
   const data = {
     method: method,
     headers: { ...headers },
-    body
+    body: body ? JSON.stringify(body) : null
   };
 
   return fetch(url, data);
