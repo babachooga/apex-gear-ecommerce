@@ -1,6 +1,6 @@
 import { createListOfElements } from "../../utilites.js";
 import { getCategories } from "../../api/category.js";
-import { responseHandler } from "../../apiResponseHander/apiResponseHander.js";
+import { handlerPromise } from "../../main.js";
 
 const createCategoryCard = ({ id, category }) => {
   const $button = document.createElement("button");
@@ -10,39 +10,39 @@ const createCategoryCard = ({ id, category }) => {
   return $button;
 };
 
-const handler = responseHandler(
-  () => [],
-  (json) => json,
-);
-
-const getCategoriesArr = async () => {
+export async function createCategorySection() {
   const promise = getCategories();
-  return await handler(promise);
-};
 
-
-export async function createCategorySection (){
-  const categoriesArray = await getCategoriesArr()
-  const $categoriesSection = categorySection(categoriesArray)
-  return $categoriesSection
+  const data = await handlerPromise(promise, {
+    onError: () => [],
+    onSuccess: (array) => array,
+  });
+  return categorySection(data);
 }
 
 export function categorySection(categories) {
   const $section = document.createElement("section");
   $section.className = "categories-section";
+  const $container = document.createElement("div");
+  $container.className = "categories-section__container container"
 
-  const $nav = document.createElement("nav");
-  const $list = createListOfElements(categories, createCategoryCard);
+  // Сейчас есть проверка на получение пустого массива, но  она не закончена до конца.
+  // Нужно придумать сообщение, отделную функцию для всего или для каждой страницы. Чтобы вывести сообщение.
+  if (categories.length > 0) { 
+    const $list = createListOfElements(categories, createCategoryCard);
+    $list.addEventListener("click", (event) => {
+      const category = +event.target.dataset.categoryId;
+      if (!category) {
+        return;
+      }
+      location.hash = `#catalog?page=1&category=${category}`;
+    });
 
-  $list.addEventListener("click",(event)=>{
-    const category = +event.target.dataset.categoryId
-    if(!category){
-      return 
-    }
-    location.hash = `#catalog?page=1&category=${category}`
-  })
+    $container.append($list);
+  }else{
+    
+  }
 
-  $nav.append($list);
-  $section.append($nav);
+  $section.append($container);
   return $section;
 }
