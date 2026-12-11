@@ -47,8 +47,8 @@ async function registration(req, body, url) {
   try {
     const registraition = await post.registerUser(login, hash);
     return new Response(201, registraition);
-  } catch (error) {
-    throw new error.ClientError(400, `User with such name alredy exists`);
+  } catch (err) {
+    throw new error.ClientError(400, `User with login name alredy exists`);
   }
 }
 
