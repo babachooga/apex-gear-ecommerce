@@ -10,12 +10,13 @@ import { promiseHanlder } from "./apiResponseHander/apiResponseHander.js";
 
 import { updataApp } from "./utilites.js";
 
+import { createNotification } from "./components/notification/notification.js";
+
 const $appHead = document.getElementById("app-head");
 const $appBody = document.getElementById("app-body");
 
-export const handlerPromise = promiseHanlder(() =>
-  updataApp($appBody, createServerErrorPage()),
-);
+export const handlerPromise = promiseHanlder(() => updataApp($appBody, createServerErrorPage()));
+export const notify = createNotification($appBody);
 
 const $header = createHeader([
   { name: "login", icon: "../frontend/src/images/header/icons/login.svg" },

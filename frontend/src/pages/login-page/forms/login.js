@@ -1,4 +1,4 @@
-export const createLoginForm = (apiRequest, responseHandler) => {
+export const createLoginForm = (callback) => {
   const $form = document.createElement("form");
 
   const $title = document.createElement("h2")
@@ -28,8 +28,7 @@ export const createLoginForm = (apiRequest, responseHandler) => {
     const login = $loginInput.value;
     const password = $passwordInput.value;
 
-    const responce = apiRequest(login, password);
-    await responseHandler(responce);
+    await callback(login, password);
   });
 
   return $form;

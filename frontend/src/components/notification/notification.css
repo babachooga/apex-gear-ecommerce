@@ -1,0 +1,37 @@
+.notification{
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(2px);
+
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.notification__container{
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: fit-content;
+    padding: 2px 10px;
+    background-color: #ffffffc9;
+}
+
+.notification__container-error{
+    border: 3px solid #ff0000;
+}
+.notification__container-message{
+    border: 3px solid #00ff0d;
+}
+
+
+.notification__title{
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: bold;
+}
+.notification__text{
+    text-transform: uppercase;
+    font-weight: bold;
+}

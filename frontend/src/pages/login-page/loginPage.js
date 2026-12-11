@@ -4,25 +4,48 @@ import { registerUser } from "../../api/registration.js";
 import { createLoginForm } from "./forms/login.js";
 import { createRegistrationForm } from "./forms/registration.js";
 
-import { responseHandler } from "../../apiResponseHander/apiResponseHander.js";
-import { createAndPushError } from "./loginError.js";
+import { handlerPromise, notify } from "../../main.js";
 
-const formMapping = {
+const notification_time = 4500;
+
+const forms = {
   login: createLoginForm,
   registration: createRegistrationForm,
 };
-const apiMapping = {
-  login: loginUser,
-  registration: registerUser,
-};
-const successActions = {
-  login: (json) => {
+const loginResponses = {
+  onSuccess: (json) => {
     const { token } = json;
     localStorage.setItem("token", token);
-    alert("You are loged in! Token setted");
+    notify(
+      "message",
+      { message: "You are successfully loged in!" },
+      notification_time,
+    );
   },
-  registration: (json) => {
-    alert("You are successfully registrated! Proceed to login form.");
+  onError: (json) => {
+    notify("error", json, notification_time);
+  },
+};
+const registrationResponses = {
+  onSuccess: (json) => {
+    notify(
+      "message",
+      { message: "You are successfully registrated!" },
+      notification_time,
+    );
+  },
+  onError: (json) => {
+    notify("error", json, notification_time);
+  },
+};
+const responsesMapping = {
+  login: (login, password) => {
+    const promise = loginUser(login, password);
+    return handlerPromise(promise, loginResponses);
+  },
+  registration: (login, password) => {
+    const promise = registerUser(login, password);
+    return handlerPromise(promise, registrationResponses);
   },
 };
 
@@ -32,57 +55,39 @@ export function createFormSection() {
   const $container = document.createElement("div");
   $container.className = "container login-section__container";
 
-  const $form = createLogAndRegForm();
-
-  $section.append($container);
-  $container.append($form);
-
-  return $section;
-}
-
-export function createLogAndRegForm() {
-  const $formContainer = document.createElement("div");
-  $formContainer.className = "login-form";
-
-  const $errorContainer = document.createElement("div");
-
-  const showError = createAndPushError($errorContainer);
-  const hander = responseHandler(showError, successActions.login);
-
-  let $form = formMapping.login(apiMapping.login, hander);
-
   const $buttonContainer = document.createElement("div");
-  $buttonContainer.className = "auth-button-container";
+  $buttonContainer.className = "login-section__button-container";
+  const $regButton = document.createElement("button");
+  const $logButton = document.createElement("button");
+  $regButton.textContent = "registration";
+  $logButton.textContent = "login";
+  $regButton.dataset.type = "registration";
+  $logButton.dataset.type = "login";
 
-  const $registrationButton = document.createElement("button");
-  $registrationButton.className = "auth-button-switch button";
-  $registrationButton.dataset.type = "registration";
-  $registrationButton.textContent = "Register";
+  let $form = createForm();
 
-  const $loginButton = document.createElement("button");
-  $loginButton.className = "auth-button-switch button";
-  $loginButton.dataset.type = "login";
-  $loginButton.textContent = "Log in";
-
-  $formContainer.addEventListener("click", (event) => {
-    $errorContainer.innerHTML = "";
-    const typeForm = event.target.dataset.type;
-    if (!typeForm) {
+  $buttonContainer.append($regButton, $logButton);
+  $buttonContainer.addEventListener("click", (event) => {
+    const type = event.target.dataset.type;
+    if (!type) {
       return;
     }
-
-    const apiForm = apiMapping[typeForm];
-    const successAction = successActions[typeForm];
-
-    const newResponceHander = responseHandler(showError, successAction);
-    const $newForm = formMapping[typeForm](apiForm, newResponceHander);
-
+    const $newForm = createForm(type);
     $form.replaceWith($newForm);
     $form = $newForm;
   });
 
-  $buttonContainer.append($loginButton, $registrationButton);
-  $formContainer.append($buttonContainer, $errorContainer, $form);
+  $container.append($buttonContainer, $form);
+  $section.append($container);
+  return $section;
+}
 
-  return $formContainer;
+export function createForm(name = "login", defaultName = "login") {
+  try {
+    const responses = responsesMapping[name];
+    const $form = forms[name](responses);
+    return $form;
+  } catch {
+    alert("Ne lomay site!");
+  }
 }
