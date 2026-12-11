@@ -2,6 +2,7 @@ import { createFormSection } from "./pages/login-page/loginPage.js";
 import { createCategorySection } from "./pages/category-page/categoryPage.js";
 import { createCatalogSection } from "./pages/catalog/catalog.js";
 import { createServerErrorPage } from "./pages/serverError-page/serverErrorPage.js";
+import { createBasketSection } from "./pages/basket-page/basketPage.js";
 import { notFoundPage } from "./pages/notFound-page/notFoundPagge.js";
 
 import { createHeader } from "./components/header/header.js";
@@ -21,6 +22,7 @@ export const notify = createNotification($appBody);
 const $header = createHeader([
   { name: "login", icon: "../frontend/src/images/header/icons/login.svg" },
   { name: "categories", icon: "../frontend/src/images/header/icons/shop.svg" },
+  { name: "basket", icon: "../frontend/src/images/header/icons/basket.svg" },
 ]);
 $appHead.append($header);
 
@@ -37,6 +39,9 @@ const hashRouter = {
   catalog: (url) => {
     updataApp($appBody, createCatalogSection(url));
   },
+  basket: () =>{
+    updataApp($appBody, createBasketSection())
+  }
 };
 
 window.addEventListener("hashchange", async () => {

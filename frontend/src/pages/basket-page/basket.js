@@ -1,11 +1,15 @@
-export function categorySection(categories) {
-  const $section = document.createElement("section");
-  $section.className = "categories-section";
-
-  const $nav = document.createElement("nav");
-  const $list = createListOfElements(categories, createCategoryCard);
-
-  $nav.append($list);
-  $section.append($nav);
-  return $section;
+export class Basket {
+  #basket;
+  constructor(basket = []) {
+    this.#basket = basket;
+  }
+  getBasket() {
+    return this.#basket.slice(1);
+  }
+  getFullPrice() {
+    return this.#basket.reduce((acc, { price, quantity }) => {
+        acc += price * quantity
+        return acc
+    }, 0);
+  }
 }
