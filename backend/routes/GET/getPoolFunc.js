@@ -25,7 +25,7 @@ export const getProductsBycategory = async (categoryId, offset, limit) => {
 export const getProduct = async (id) => {
   const sql = "SELECT * FROM products WHERE id = $1;";
   const query = await postgres.query(sql, [id]);
-  return { products: query.rows };
+  return query.rows[0];
 };
 
 export const getCategories = async () => {
