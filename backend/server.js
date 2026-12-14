@@ -19,7 +19,7 @@ const methodAdapter = {
   PATCH: async (req, res, url, route) => {
     const body = await readBody(req);
     const id = url.pathname.split("/")[2];
-    const adapterFunc = patchMapping[route] ?? patchRoutes.unknown;
+    const adapterFunc = patchMapping[route] ?? patchMapping.unknown;
     return adapterFunc(req, body, id);
   },
   GET: async (req, res, url, route) => {
