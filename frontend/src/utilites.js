@@ -27,8 +27,8 @@ export function parseQuery(queryString) {
   const array = queryString.replace("?", "").split("&");
   return array.reduce((acc, string) => {
     const [key, value] = string.split("=");
-    acc[key] = value
-    return acc
+    acc[key] = value;
+    return acc;
   }, {});
 }
 
@@ -50,3 +50,14 @@ export function buildQuery(queryStringObject) {
 
   return first + rest;
 }
+
+const extractToken = () => {
+  return localStorage.getItem("token");
+};
+const updateToken = (token) => {
+  localStorage.setItem("token", token);
+};
+const deleteToken = () => {
+  localStorage.removeItem("token");
+};
+export const token = { extractToken, updateToken, deleteToken };

@@ -1,23 +1,26 @@
-import { responseHandler } from "../../apiResponseHander/apiResponseHander.js";
 import { productsSanitizer } from "../../api/products.js";
 import { requestProducts } from "../../api/products.js";
+import { addProduct } from "../../api/addProduct.js";
 
 import { createCatalogCard } from "./catalogCard/catalogCard.js";
 import { catalogError } from "./catalogError.js";
 
 import { createPaginationNavigation } from "../../components/pagination/pagination.js";
 import { createPaginationButton } from "../../components/pagination/button.js";
+import { createListOfElements, buildQuery, parseQuery} from "../../utilites.js";
 
-import {
-  createListOfElements,
-  buildQuery,
-  parseQuery,
-} from "../../utilites.js";
+import { notify, handlerPromise } from "../../main.js";
 
 const PAGINATION_BUTTONS = 5;
 
+const onSuccess = () => notify("message", { message: "Added!"}, 2000);
+const onError = (json) => notify("error", json, 2000);
+
 const events = {
-  onAddToBasket: (id) => {},
+  onAddToBasket: (id) => {
+    const promise = addProduct(id, localStorage.getItem("token"));
+    return handlerPromise(promise, { onSuccess, onError });
+  },
   onNextPage: (page) => {
     const [route, query] = location.hash.split("?");
     const object = parseQuery(`?${query}`);
@@ -33,7 +36,7 @@ export async function createCatalogSection(url) {
   const promise = requestProducts(buildQuery({ page: Number(page), ...rest }));
 
   const onError = (json) => {
-    return createCatalog(events, [], []);
+    return createCatalog({}, [], []);
   };
   const onSuccess = (json) => {
     const { count, limit, products } = json;
@@ -46,8 +49,7 @@ export async function createCatalogSection(url) {
     return createCatalog(events, products, navigation);
   };
 
-  const handler = responseHandler(onError, onSuccess);
-  return await handler(promise);
+  return await handlerPromise(promise, { onSuccess, onError });
 }
 
 function createCatalog(events = {}, products = [], pagination = []) {
