@@ -1,8 +1,6 @@
 .notification{
     position: absolute;
     inset: 0;
-    backdrop-filter: blur(2px);
-
     display: flex;
     justify-content: center;
     padding: 1rem;
@@ -15,14 +13,14 @@
     gap: 5px;
     height: fit-content;
     padding: 2px 10px;
-    background-color: #ffffffc9;
+    background-color: #f5f5f5;
 }
 
 .notification__container-error{
-    border: 3px solid #ff0000;
+    border: 3px solid #ff00007b;
 }
 .notification__container-message{
-    border: 3px solid #00ff0d;
+    border: 3px solid #00ff0d8d;
 }
 
 
