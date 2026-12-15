@@ -13,3 +13,6 @@ a{
 .button, input{
     border: none;
 }
+input{
+    outline: none;
+}
