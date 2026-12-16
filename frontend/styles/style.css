@@ -60,9 +60,14 @@ body {
   font-weight: var(--font-weight-normal);
   color: var(--color-text);
 }
+.text-medium {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text);
+}
 .text-small {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 .title-bold {
   font-weight: var(--font-weight-black);
