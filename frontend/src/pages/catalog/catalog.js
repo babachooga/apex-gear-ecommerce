@@ -17,8 +17,8 @@ import { notify, handlerPromise } from "../../main.js";
 
 const PAGINATION_BUTTONS = 5;
 
-const onSuccess = () => notify("message", { message: "Added!" }, 2000);
-const onError = (json) => notify("error", json, 2000);
+const onSuccess = () => notify("message", { message: "Added!" }, 1000);
+const onError = (json) => notify("error", json, 1000);
 
 const events = {
   onAddToBasket: (id) => {
@@ -75,11 +75,11 @@ function createCatalog(events = {}, products = [], pagination = []) {
     );
     $pagination.className = "catalog__pagination";
     $showcase.addEventListener("click", (event) => {
-      const productId = event.target.dataset.productId;
-      if (!productId) {
+      const $product = event.target.closest('[data-product-id]')
+      if (!$product) {
         return;
       }
-      onAddToBasket(Number(productId));
+      onAddToBasket(Number($product.dataset.productId));
     });
     $pagination.addEventListener("click", (event) => {
       const page = event.target.dataset.page;

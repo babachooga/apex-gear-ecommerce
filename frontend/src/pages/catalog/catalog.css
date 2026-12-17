@@ -1,4 +1,11 @@
-.catalog-section__container{
+.catalog-section{
+  background-image: url(../../images/backgrounds/catalog2.webp);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.catalog-section__container {
   padding: 2rem 0.5rem;
   display: flex;
   flex-direction: column;
@@ -11,16 +18,14 @@
   gap: 1rem;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
-.catalog__showcase > li{
-  background-color: azure;
-  padding: 2px ;
-  border: 1px solid black;
-}
-
 .catalog__pagination {
+  position: fixed;
+  transform: translateX(50%);
+  right: 50%;
+  bottom: 2rem;
   display: flex;
   justify-content: center;
   align-items: center;
- background-color: #333;
+  background-color: #333;
+  padding: 1rem;
 }
-
