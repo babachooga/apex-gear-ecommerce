@@ -24,12 +24,17 @@ export const createLink = (href, text) => {
 };
 
 export function parseQuery(queryString) {
-  const array = queryString.replace("?", "").split("&");
-  return array.reduce((acc, string) => {
-    const [key, value] = string.split("=");
-    acc[key] = value;
-    return acc;
-  }, {});
+  try{
+    const array = queryString.split("?")[1].split('&');
+    return array.reduce((acc, string) => {
+      const [key, value] = string.split("=");
+      acc[key] = value;
+      return acc;
+    }, {});
+
+  }catch{
+    return {}
+  }
 }
 
 export function buildQuery(queryStringObject) {
