@@ -14,6 +14,7 @@ export class ObjectSanitizer {
         }
         return acc;
       }
+      return acc;
     }, {});
   }
 }
