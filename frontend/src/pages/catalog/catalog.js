@@ -7,13 +7,17 @@ import { catalogError } from "./catalogError.js";
 
 import { createPaginationNavigation } from "../../components/pagination/pagination.js";
 import { createPaginationButton } from "../../components/pagination/button.js";
-import { createListOfElements, buildQuery, parseQuery} from "../../utilites.js";
+import {
+  createListOfElements,
+  buildQuery,
+  parseQuery,
+} from "../../utilites.js";
 
 import { notify, handlerPromise } from "../../main.js";
 
 const PAGINATION_BUTTONS = 5;
 
-const onSuccess = () => notify("message", { message: "Added!"}, 2000);
+const onSuccess = () => notify("message", { message: "Added!" }, 2000);
 const onError = (json) => notify("error", json, 2000);
 
 const events = {
@@ -28,10 +32,11 @@ const events = {
     location.hash = `${route}${string}`;
   },
 };
-
-export async function createCatalogSection(url) {
-  const queryObject = parseQuery(url.search);
-  const validQueryObject = productsSanitizer.filterValid(queryObject);
+import { hashRouting } from "../../hashRouting/hashRouting.js";
+export async function createCatalogSection() {
+  const { route, query } = hashRouting(location.hash);
+  const queryObject = parseQuery(query);
+  const validQueryObject = productsSanitizer.filterValid(queryObject) ;
   const { page = 1, ...rest } = validQueryObject;
   const promise = requestProducts(buildQuery({ page: Number(page), ...rest }));
 

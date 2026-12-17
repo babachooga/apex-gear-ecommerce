@@ -62,14 +62,6 @@ export function categorySection(categories) {
   if (categories.length > 0) {
     const $list = createListOfElements(categories, createCategoryCard);
     $list.className = "categories-section__showcase"
-    $list.addEventListener("click", (event) => {
-      const category = +event.target.dataset.categoryId;
-      if (!category) {
-        return;
-      }
-      location.hash = `#catalog?page=1&category=${category}`;
-    });
-    
     $container.append($list);
   } else {
   }

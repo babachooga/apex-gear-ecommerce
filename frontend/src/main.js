@@ -10,13 +10,16 @@ import { createHeader } from "./components/header/header.js";
 import { promiseHanlder } from "./apiResponseHander/apiResponseHander.js";
 
 import { updataApp } from "./utilites.js";
+import { hashRouting } from "./hashRouting/hashRouting.js";
 
 import { createNotification } from "./components/notification/notification.js";
 
 const $appHead = document.getElementById("app-head");
 const $appBody = document.getElementById("app-body");
 
-export const handlerPromise = promiseHanlder(() => updataApp($appBody, createServerErrorPage()));
+export const handlerPromise = promiseHanlder(() =>
+  updataApp($appBody, createServerErrorPage()),
+);
 export const notify = createNotification($appBody);
 
 const $header = createHeader([
@@ -30,23 +33,23 @@ const hashRouter = {
   notFound: (url) => {
     updataApp($appBody, notFoundPage());
   },
-  login: (url) => {
+  '#login': (url) => {
     updataApp($appBody, createFormSection());
   },
-  categories: (url) => {
+  '#categories': (url) => {
     updataApp($appBody, createCategorySection());
   },
-  catalog: (url) => {
+  '#catalog': (url) => {
     updataApp($appBody, createCatalogSection(url));
   },
-  basket: () =>{
-    updataApp($appBody, createBasketSection())
-  }
+  '#basket': () => {
+    updataApp($appBody, createBasketSection());
+  },
 };
 
 window.addEventListener("hashchange", async () => {
-  const url = new URL(`${location.origin}${location.hash.replace("#", "/")}`);
-  const route = url.pathname.slice(1);
+  const url = new URL(`${location.origin}${location.hash}`);
+  const { route } = hashRouting(location.hash);
   const mapping = hashRouter[route] ?? hashRouter.notFound;
-  mapping(url);
+  mapping();
 });
