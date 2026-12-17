@@ -53,7 +53,7 @@ body {
   font-family: var(--font-main);
   font-size: var(--font-size-md);
   color: var(--color-text);
-  background: var(--color-bg);
+  /* background: var(--color-bg); */
 }
 .text-regural {
   font-size: var(--font-size-md);
