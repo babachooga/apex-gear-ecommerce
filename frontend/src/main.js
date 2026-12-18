@@ -14,8 +14,13 @@ import { hashRouting } from "./hashRouting/hashRouting.js";
 
 import { createNotification } from "./components/notification/notification.js";
 
+import { createLoader } from "./components/loading/loading.js";
+
+
 const $appHead = document.getElementById("app-head");
 const $appBody = document.getElementById("app-body");
+
+export const toggleLoader = createLoader($appBody)
 
 export const handlerPromise = promiseHanlder(() =>
   updataApp($appBody, createServerErrorPage()),
