@@ -16,16 +16,16 @@ import { createNotification } from "./components/notification/notification.js";
 
 import { createLoader } from "./components/loading/loading.js";
 
-
+const $app = document.getElementById("app")
 const $appHead = document.getElementById("app-head");
 const $appBody = document.getElementById("app-body");
 
-export const toggleLoader = createLoader($appBody)
+export const toggleLoader = createLoader(document.body)
 
 export const handlerPromise = promiseHanlder(() =>
   updataApp($appBody, createServerErrorPage()),
 );
-export const notify = createNotification($appBody);
+export const notify = createNotification($app);
 
 const $header = createHeader([
   { name: "login", icon: "../frontend/src/images/header/icons/login.svg" },
@@ -58,3 +58,5 @@ window.addEventListener("hashchange", async () => {
   const mapping = hashRouter[route] ?? hashRouter.notFound;
   mapping();
 });
+
+location.hash = "#login"

@@ -69,10 +69,7 @@ function createCatalog(events = {}, products = [], pagination = []) {
   if (products.length > 0) {
     const $showcase = createListOfElements(products, createCatalogCard);
     $showcase.className = "catalog__showcase";
-    const $pagination = createListOfElements(
-      pagination,
-      createPaginationButton,
-    );
+    const $pagination = createListOfElements(pagination,createPaginationButton);
     $pagination.className = "catalog__pagination";
     $showcase.addEventListener("click", (event) => {
       const $product = event.target.closest('[data-product-id]')

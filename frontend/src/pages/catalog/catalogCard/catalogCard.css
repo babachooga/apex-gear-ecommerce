@@ -1,4 +1,3 @@
-/* Сетка карточек */
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -6,13 +5,11 @@
   padding: 24px 0 48px;
 }
 
-/* Карточка товара */
 .catalog-card {
   display: flex;
   flex-direction: column;
   background-color: var(--color-surface-dark);
   border: 1px solid #262626;
-  border-radius: 10px;
   overflow: hidden;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -23,7 +20,6 @@
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* Контейнер под будущую картинку-заглушку */
 .catalog-card__media {
   position: relative;
   width: 100%;
@@ -39,7 +35,6 @@
   display: block;
 }
 
-/* Бейдж бренда поверх картинки */
 .catalog-card__brand {
   position: absolute;
   top: 10px;
@@ -55,7 +50,6 @@
   letter-spacing: 0.08em;
 }
 
-/* Тело карточки */
 .catalog-card__body {
   flex: 1;
   display: flex;
@@ -71,7 +65,6 @@
   line-height: 1.3;
 }
 
-/* Плашки с цветом и весом */
 .catalog-card__meta {
   display: flex;
   flex-wrap: wrap;

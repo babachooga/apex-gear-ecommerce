@@ -75,7 +75,7 @@ export function createCatalogCard(product) {
 
   const $price = document.createElement("span");
   $price.className = "catalog-card__price";
-  $price.textContent = `$${product.price}`;
+  $price.textContent = `${product.price}`;
 
   const $basketButton = document.createElement("button");
   $basketButton.className = "catalog-card__btn";
