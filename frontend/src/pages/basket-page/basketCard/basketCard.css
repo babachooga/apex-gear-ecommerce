@@ -1,0 +1,83 @@
+.basket-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "title title"
+    "brand quantity"
+    "color quantity"
+    "price remove";
+  gap: var(--space-sm) var(--space-lg);
+  align-items: center;
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface-dark);
+  color: var(--color-text-inverse);
+  border: 1px solid #2a2a2a;
+  border-radius: var(--radius);
+}
+
+.basket-card__title {
+  grid-area: title;
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-black);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.basket-card__brand,
+.basket-card__color {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+.basket-card__brand { grid-area: brand; }
+.basket-card__color { grid-area: color; }
+
+.basket-card__price {
+  grid-area: price;
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+}
+
+.basket-card__quantity {
+  grid-area: quantity;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.basket-card__quantity button {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+.basket-card__quantity button:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.basket-card__quantity span {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: var(--font-weight-bold);
+}
+
+.basket-card__remove {
+  grid-area: remove;
+  justify-self: end;
+  padding: var(--space-xs) var(--space-md);
+  background: transparent;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.basket-card__remove:hover {
+  background: var(--color-error);
+  color: var(--color-text-inverse);
+}

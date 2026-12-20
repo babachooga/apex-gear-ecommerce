@@ -1,5 +1,4 @@
 import { handlerPromise, notify } from "../../../main.js";
-import { basketState } from "../../../basket.js";
 import { token } from "../../../utilites.js";
 import { updateProductQuantity } from "../../../api/updateProductQuantity.js";
 
@@ -14,7 +13,6 @@ const onSuccessRemove = (json) => {
 const onSuccessDelete = (json) => {
   notify("message", { message: "deleted" }, message_time);
 };
-
 const onError = (json) => {
   notify("error", json, message_time);
 };
@@ -39,3 +37,5 @@ export const deleteProduct = async (productId, quantity) => {
 
   return await handlerPromise(promise, { onSuccess: onSuccessDelete, onError });
 };
+
+export const basketActions = { addProduct, removeProduct, deleteProduct };

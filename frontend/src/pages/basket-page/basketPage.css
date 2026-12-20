@@ -1,0 +1,72 @@
+.basket-section{
+    background-image: url(../../images/backgrounds/basket-page-background.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: var(--space-lg) 0;
+    height: 100dvh;
+}
+
+.basket__container {
+  max-width: 900px;
+  padding: var(--space-lg);
+  background: rgba(0, 0, 0, 0.75);
+  border-top: 3px solid var(--color-accent);
+}
+
+.basket__title {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-black);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.basket__subtitle {
+  margin: 0 0 var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.basket-list {
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: var(--space-sm);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) var(--color-surface-dark);
+}
+
+.basket-list::-webkit-scrollbar {
+  width: 8px;
+}
+.basket-list::-webkit-scrollbar-track {
+  background: var(--color-surface-dark);
+}
+.basket-list::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+}
+.basket-list::-webkit-scrollbar-thumb:hover {
+  background: #ff7a45;
+}
+
+.basket-total {
+  margin: var(--space-md) 0 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid #2a2a2a;
+  text-align: right;
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-black);
+  text-transform: uppercase;
+}
+
+.basket-empty {
+  margin: var(--space-lg) 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  text-transform: uppercase;
+}

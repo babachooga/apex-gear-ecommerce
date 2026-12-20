@@ -1,36 +1,21 @@
 import { getBasket } from "../../api/basket.js";
 import { handlerPromise, notify } from "../../main.js";
 import { createListOfElements } from "../../utilites.js";
-import { createBasketCard } from "./basketCard.js";
 import { basketState } from "../../basket.js";
 
 import {
-  addProduct,
-  removeProduct,
-  deleteProduct,
-} from "./basketActions/actions.js";
+  createBasketCard,
+  dispatchEventName,
+} from "./basketCard/backetCard.js";
 
 const message_time = 1000;
-
-const events = {
-  addItem: async (productId, quantity) => {
-    return addProduct(productId, quantity + 1);
-  },
-  removeItem: async (productId, quantity) => {
-    return removeProduct(productId, quantity - 1);
-  },
-  deleteItem: async (productId) => {
-    return deleteProduct(productId, 0);
-  },
-};
 
 export async function createBasketSection() {
   const promise = getBasket(localStorage.getItem("token"));
   return await handlerPromise(promise, {
     onSuccess: (json) => {
       basketState.basket = basketState.basket.updateBasket(json);
-      notify("message", { message: "wellcome!" }, message_time);
-      return updateBasketSection(events, basketState.basket);
+      return updateBasketSection(basketState.basket);
     },
     onError: (json) => {
       notify("error", json, message_time);
@@ -39,47 +24,37 @@ export async function createBasketSection() {
   });
 }
 
-async function updateBasketSection(events = {}, basket) {
+async function updateBasketSection(basket) {
   const $section = document.createElement("section");
   $section.className = "section basket-section";
 
   const $title = document.createElement("h1");
+  $title.className = "basket__title";
   $title.textContent = "basket";
+  const $subTitle = document.createElement("p");
+  $subTitle.className = "basket__subtitle";
+  $subTitle.textContent = "Everything you need for the summit";
 
   const $container = document.createElement("div");
   $container.className = "container basket__container";
 
   let $showcase = createList(basket.getBasket(), basket.getFullPrice());
 
-  $container.addEventListener("click", async (event) => {
-    const $productCard = event.target.closest(`[data-product-id]`);
-    const $buttonElement = event.target.closest(`[data-action]`);
-    const productId = Number($productCard.dataset.productId);
-    const productData = basketState.basket.getProduct(productId);
-    const action = $buttonElement.dataset.action;
-    if (!productData) {
-      return;
-    }
-    if (!(action in events)) {
-      return;
-    }
-    const func = events[action];
-    const { quantity, ...product } = productData;
-    await func(product.id, quantity);
-
-    const $newList = await updateBasketList()
-    $showcase.replaceWith($newList)
-    $showcase = $newList
+  $container.addEventListener(dispatchEventName, async (event) => {
+    const $newShowcase = await updateBasketList();
+    $showcase.replaceWith($newShowcase);
+    $showcase = $newShowcase;
+    return;
   });
-  $container.append($title, $showcase);
 
+  $container.append($title, $subTitle, $showcase);
   $section.append($container);
   return $section;
 }
 
 async function updateBasketList() {
   await updateBasket();
-  const basket = basketState.basket
+  const basket = basketState.basket;
   return createList(basket.getBasket(), basket.getFullPrice());
 }
 
@@ -96,13 +71,22 @@ function updateBasket() {
 }
 function createList(array = [], fullPrice) {
   const $showcase = document.createElement("div");
+  $showcase.className = "basket-showcase";
+
   if (array.length > 0) {
     const $list = createListOfElements(array, createBasketCard);
+    $list.className = "basket-list";
+
     const $totalPrice = document.createElement("p");
-    $totalPrice.textContent = fullPrice;
+    $totalPrice.className = "basket-total";
+    $totalPrice.textContent = `Total ${fullPrice}`;
+
     $showcase.append($list, $totalPrice);
   } else {
-    $showcase.append("Your basket is empty");
+    const $empty = document.createElement("p");
+    $empty.className = "basket-empty";
+    $empty.textContent = "Your basket is empty";
+    $showcase.append($empty);
   }
   return $showcase;
 }
