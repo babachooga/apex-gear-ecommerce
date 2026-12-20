@@ -12,6 +12,11 @@ export function createServerErrorPage() {
 
   const buttonWrapper = document.createElement('div');
 
+  section.className = 'server-error';
+  title.className = 'server-error__title';
+  message.className = 'server-error__message';
+  buttonWrapper.className = 'server-error__actions';
+
   container.append(title, message, buttonWrapper);
   section.append(container);
 
