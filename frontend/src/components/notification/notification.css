@@ -1,8 +1,7 @@
 .notification {
-  position: absolute;
+  position: fixed;
   z-index: 1000;
   height: 100dvh;
-  background-color: rgba(0, 0, 0, 0.266);
   inset: 0;
   display: flex;
   justify-content: center;

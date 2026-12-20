@@ -34,3 +34,17 @@ export function extractToken(authorization) {
     return false;
   }
 }
+
+export function parseQuery(queryString) {
+  try{
+    const array = queryString.split("?")[1].split('&');
+    return array.reduce((acc, string) => {
+      const [key, value] = string.split("=");
+      acc[key] = value;
+      return acc;
+    }, {});
+
+  }catch{
+    return {}
+  }
+}

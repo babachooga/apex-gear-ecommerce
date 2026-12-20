@@ -1,11 +1,8 @@
-import { createPaginationButton } from "./button.js";
-import { createListOfElements } from "../../utilites.js";
-
 export const getPagesQuantity = (total, limit) => {
   return Math.ceil(total / limit);
 };
 
-export const getCurrentPages = (currentPage, pagesQuantity, buttonsToShow) => { // 1 5 11
+export const getCurrentPages = (currentPage, pagesQuantity, buttonsToShow) => {
   const half = Math.floor(buttonsToShow / 2); 
 
   const a = Math.max(1, currentPage - half); 

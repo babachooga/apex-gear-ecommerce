@@ -4,11 +4,24 @@ import { error } from "../../responces_for_client/Errors/error.js";
 import * as get from "./getPoolFunc.js";
 import { extractToken } from "../../utilits.js";
 import { verifyJWT } from "../../JsonWebToken/jwt.js";
+import { parseQuery } from "../../utilits.js";
 
 import { numberScheme } from "../schemes/generalSchemes.js";
+import { productsSchema } from "../schemes/getSchemes.js";
 
-const PRODUCTS_PER_PAGE = 20;
+const limit = 20;
 
+async function products2(req, url, id) {
+  const queryObject = parseQuery(url.search);
+  const { page = 1, ...rest } = productsSchema.validateSync(queryObject, {
+    stripUnknown: true,
+  });
+
+  const offset = paginationSkip(Number(page), limit);
+  const result = await get.getProducts2({ ...rest }, { offset, limit });
+
+  return new Response(200, result);
+}
 async function products(req, url, id) {
   const categoryId = Number(url.searchParams.get("category"));
   const page = Number(url.searchParams.get("page"));
@@ -24,16 +37,15 @@ async function products(req, url, id) {
   if (!numberScheme.isValidSync(page)) {
     throw new error.ClientError(400, "invalid page value");
   }
-  const skip = paginationSkip(page, PRODUCTS_PER_PAGE);
+  const skip = paginationSkip(page, limit);
   if (categoryId) {
     if (!numberScheme.isValidSync(categoryId)) {
       throw new error.ClientError(400, "invalid category id");
     }
-    const query = await get.getProductsBycategory(categoryId, skip, PRODUCTS_PER_PAGE);
+    const query = await get.getProductsBycategory(categoryId, skip, limit);
     return new Response(200, query);
-
   } else {
-    const query = await get.getProducts(skip, PRODUCTS_PER_PAGE);
+    const query = await get.getProducts(skip, limit);
     return new Response(200, query);
   }
 }
