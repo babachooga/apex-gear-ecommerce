@@ -56,8 +56,10 @@ async function updateBasketSection(basket) {
 
 async function updateBasketList() {
   await updateBasket();
-  const basket = basketState.basket;
-  return createList(basket.getBasket(), basket.getFullPrice());
+  return createList(
+    basketState.basket.getBasket(),
+    basketState.basket.getFullPrice(),
+  );
 }
 
 function updateBasket() {
@@ -71,6 +73,7 @@ function updateBasket() {
     },
   });
 }
+
 function createList(array = [], fullPrice) {
   const $showcase = document.createElement("div");
   $showcase.className = "basket-showcase";
@@ -91,7 +94,9 @@ function createList(array = [], fullPrice) {
     $totalPrice.textContent = `Total ${fullPrice}`;
 
     $basketCheckout.addEventListener("click", () => {
-      const onConfirm = ()=>$basketCheckout.dispatchEvent(new Event(dispatchEventName, { bubbles: true }))
+      const onConfirm = () => {
+        $basketCheckout.dispatchEvent( new Event(dispatchEventName, { bubbles: true }));
+      };
       openCheckoutModal(fullPrice, onConfirm);
     });
 

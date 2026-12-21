@@ -35,17 +35,17 @@ const $header = createHeader([
 $appHead.append($header);
 
 const hashRouter = {
-  notFound: (url) => {
+  notFound: () => {
     updataApp($appBody, notFoundPage());
   },
-  '#login': (url) => {
+  '#login': () => {
     updataApp($appBody, createFormSection());
   },
-  '#categories': (url) => {
+  '#categories': () => {
     updataApp($appBody, createCategorySection());
   },
-  '#catalog': (url) => {
-    updataApp($appBody, createCatalogSection(url));
+  '#catalog': () => {
+    updataApp($appBody, createCatalogSection());
   },
   '#basket': () => {
     updataApp($appBody, createBasketSection());
@@ -53,7 +53,6 @@ const hashRouter = {
 };
 
 window.addEventListener("hashchange", async () => {
-  const url = new URL(`${location.origin}${location.hash}`);
   const { route } = hashRouting(location.hash);
   const mapping = hashRouter[route] ?? hashRouter.notFound;
   mapping();
