@@ -1,52 +1,24 @@
-export function s(product) {
-  const $card = document.createElement("article");
-  $card.classList.add("product-card");
+import { addProduct } from "../../../api/addProduct.js";
+import { notify, handlerPromise } from "../../../main.js";
+import { token } from "../../../utilites.js";
 
-  const $title = document.createElement("h3");
-  $title.textContent = product.name;
+const message_time = 1000;
 
-  const $brand = document.createElement("p");
-  $brand.textContent = `Бренд: ${product.brand}`;
-
-  const $color = document.createElement("p");
-  $color.textContent = `Цвет: ${product.color}`;
-
-  const $weight = document.createElement("p");
-  $weight.textContent = `Вес: ${product.weight} г`;
-
-  const $price = document.createElement("p");
-  $price.textContent = `Цена: ${product.price} ₽`;
-
-  const $basketButton = document.createElement("button");
-  const $imageBasket = document.createElement("img");
-  $imageBasket.src = "../frontend/src/images/catalog/icons/basket.svg";
-  $imageBasket.className = "icon"
-
-  $basketButton.dataset.productId = product.id;
-  $basketButton.textContent = "Add to basket";
-  $basketButton.append($imageBasket);
-
-  $card.append($title, $brand, $color, $weight, $price, $basketButton);
-
-  return $card;
-}
-
-export function createCatalogCard(product) {
+export function createCatalogCard({ id, name, brand, color, weight, price }) {
   const $card = document.createElement("article");
   $card.className = "catalog-card";
 
-  // 1. Блок под будущую картинку-заглушку + бейдж бренда
   const $media = document.createElement("div");
   $media.className = "catalog-card__media";
 
   const $img = document.createElement("img");
   $img.src = "./src/images/catalog/no-image.jpg";
-  $img.alt = product.name;
+  $img.alt = name;
   $img.className = "catalog-card__img";
 
   const $brand = document.createElement("span");
   $brand.className = "catalog-card__brand";
-  $brand.textContent = product.brand;
+  $brand.textContent = brand;
 
   $media.append($img, $brand);
 
@@ -55,18 +27,18 @@ export function createCatalogCard(product) {
 
   const $title = document.createElement("h3");
   $title.className = "catalog-card__title";
-  $title.textContent = product.name;
+  $title.textContent = name;
 
   const $meta = document.createElement("div");
   $meta.className = "catalog-card__meta";
 
   const $color = document.createElement("span");
   $color.className = "catalog-card__tag";
-  $color.textContent = `Color: ${product.color}`;
+  $color.textContent = `Color: ${color}`;
 
   const $weight = document.createElement("span");
   $weight.className = "catalog-card__tag";
-  $weight.textContent = `Weight: ${product.weight} g`;
+  $weight.textContent = `Weight: ${weight} g`;
 
   $meta.append($color, $weight);
 
@@ -75,11 +47,11 @@ export function createCatalogCard(product) {
 
   const $price = document.createElement("span");
   $price.className = "catalog-card__price";
-  $price.textContent = `${product.price}`;
+  $price.textContent = `${price}`;
 
   const $basketButton = document.createElement("button");
   $basketButton.className = "catalog-card__btn";
-  $basketButton.dataset.productId = product.id;
+  $basketButton.id = "buttonBuy";
 
   const $imageBasket = document.createElement("img");
   $imageBasket.src = "./src/images/catalog/icons/basket.svg";
@@ -89,9 +61,19 @@ export function createCatalogCard(product) {
   const $btnText = document.createElement("span");
   $btnText.textContent = "Add to basket";
 
+  $card.addEventListener("click", async (event) => {
+    if (event.target.closest("#buttonBuy")) {
+      const promise = addProduct(id, token.extractToken());
+      await handlerPromise(promise, {
+        onSuccess: () => notify("message", { message: "Added!" }, message_time),
+        onError: (json) => notify("error", json, message_time),
+      });
+    }
+    return;
+  });
+
   $basketButton.append($imageBasket, $btnText);
   $footer.append($price, $basketButton);
-
   $body.append($title, $meta, $footer);
   $card.append($media, $body);
 

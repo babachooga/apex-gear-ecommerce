@@ -15,6 +15,8 @@ import {
 
 import { notify, handlerPromise } from "../../main.js";
 
+import { hashRouting } from "../../hashRouting/hashRouting.js";
+
 const PAGINATION_BUTTONS = 5;
 
 const onSuccess = () => notify("message", { message: "Added!" }, 1000);
@@ -32,7 +34,6 @@ const events = {
     location.hash = `${route}${string}`;
   },
 };
-import { hashRouting } from "../../hashRouting/hashRouting.js";
 export async function createCatalogSection() {
   const { route, query } = hashRouting(location.hash);
   const queryObject = parseQuery(query);
@@ -58,7 +59,7 @@ export async function createCatalogSection() {
 }
 
 function createCatalog(events = {}, products = [], pagination = []) {
-  const { onAddToBasket, onNextPage } = events;
+  const { onNextPage } = events;
 
   const $section = document.createElement("section");
   $section.className = "catalog-section";
@@ -71,13 +72,7 @@ function createCatalog(events = {}, products = [], pagination = []) {
     $showcase.className = "catalog__showcase";
     const $pagination = createListOfElements(pagination,createPaginationButton);
     $pagination.className = "catalog__pagination";
-    $showcase.addEventListener("click", (event) => {
-      const $product = event.target.closest('[data-product-id]')
-      if (!$product) {
-        return;
-      }
-      onAddToBasket(Number($product.dataset.productId));
-    });
+
     $pagination.addEventListener("click", (event) => {
       const page = event.target.dataset.page;
       if (!page) {
