@@ -22,3 +22,9 @@ export const addProductToBasket = async (id_user, id_product) => {
   const query = await postgres.query(sql, [id_user, id_product]);
   return query.rows[0];
 };
+
+export const createOrder = async (id_user) => {
+  const sql = "SELECT create_user_order($1);"
+  const query = await postgres.query(sql, [id_user]);
+  return query.rows[0]
+};

@@ -3,7 +3,11 @@ import { verifyJWT, createJWT } from "../../JsonWebToken/jwt.js";
 import { makeHashAsync, checkHashAsync } from "../../Hash/hash.js";
 import { Response } from "../../responces_for_client/Responces/Responce.js";
 import { error } from "../../responces_for_client/Errors/error.js";
-import  {loginPasswordScheme, PASSWORD_MIN, LOGIN_MIN,} from "../schemes/postSchemes.js";
+import {
+  loginPasswordScheme,
+  PASSWORD_MIN,
+  LOGIN_MIN,
+} from "../schemes/postSchemes.js";
 import { numberScheme } from "../schemes/generalSchemes.js";
 import { extractToken } from "../../utilits.js";
 
@@ -40,7 +44,10 @@ async function registration(req, body, url) {
 
   const check = loginPasswordScheme.isValidSync({ login, password });
   if (!check) {
-    throw new error.ClientError(400,`Invalid data, login min ${LOGIN_MIN} password min ${PASSWORD_MIN}`);
+    throw new error.ClientError(
+      400,
+      `Invalid data, login min ${LOGIN_MIN} password min ${PASSWORD_MIN}`,
+    );
   }
   const hash = await makeHashAsync(password);
 
@@ -68,10 +75,26 @@ async function basket(req, body, url) {
   return new Response(200, { ...responce });
 }
 
+async function order(req) {
+  const token = extractToken(req.headers.authorization);
+  const { id } = verifyJWT(token, process.env.JWT_SECRET);
+
+  if (!id) {
+    throw new error.ClientError(401, "only authorized users can create orders");
+  }
+  try {
+    const responce = await post.createOrder(id);
+    return new Response(200, { ...responce });
+  } catch {
+    throw new error.ClientError(400, "basket is empty");
+  }
+}
+
 export const postMapping = {
   login,
   registration,
   basket,
+  order,
   unknown: () => {
     return new Response(404);
   },
