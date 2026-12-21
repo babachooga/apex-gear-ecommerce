@@ -1,0 +1,116 @@
+.basket-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid #2a2a2a;
+}
+
+.basket-footer__total {
+  margin: 0;
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-black);
+  text-transform: uppercase;
+}
+
+.basket-footer__checkout {
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  border: 2px solid var(--color-accent);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.basket-footer__checkout:hover {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.checkout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.checkout-box {
+  width: 100%;
+  max-width: 460px;
+  padding: var(--space-lg);
+  background: var(--color-surface-dark);
+  color: var(--color-text-inverse);
+  border-top: 3px solid var(--color-accent);
+}
+
+.checkout-box__title {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-black);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.checkout-box__summary {
+  margin-bottom: var(--space-md);
+  color: var(--color-text-muted);
+}
+
+.checkout-box__total {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.checkout-box__message {
+  min-height: 1.5em;
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+.checkout-box__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+}
+
+.checkout-box__cancel,
+.checkout-box__confirm {
+  padding: var(--space-sm) var(--space-lg);
+  border: 2px solid var(--color-accent);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.checkout-box__cancel {
+  background: transparent;
+  color: var(--color-text-inverse);
+  border-color: var(--color-border);
+}
+.checkout-box__cancel:hover {
+  border-color: var(--color-text-inverse);
+}
+
+.checkout-box__confirm {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+.checkout-box__confirm:hover:not(:disabled) {
+  background: transparent;
+  color: var(--color-accent);
+}
+.checkout-box__confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

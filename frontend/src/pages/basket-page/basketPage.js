@@ -8,6 +8,8 @@ import {
   dispatchEventName,
 } from "./basketCard/backetCard.js";
 
+import { openCheckoutModal } from "../checkout-modal/checkoutModal.js";
+
 const message_time = 1000;
 
 export async function createBasketSection() {
@@ -77,11 +79,24 @@ function createList(array = [], fullPrice) {
     const $list = createListOfElements(array, createBasketCard);
     $list.className = "basket-list";
 
+    const $basketFooter = document.createElement("div");
+    $basketFooter.className = "basket_footer";
+
+    const $basketCheckout = document.createElement("button");
+    $basketCheckout.className = "checkout-button";
+    $basketCheckout.textContent = "checkout";
+
     const $totalPrice = document.createElement("p");
     $totalPrice.className = "basket-total";
     $totalPrice.textContent = `Total ${fullPrice}`;
 
-    $showcase.append($list, $totalPrice);
+    $basketCheckout.addEventListener("click", () => {
+      const onConfirm = ()=>$basketCheckout.dispatchEvent(new Event(dispatchEventName, { bubbles: true }))
+      openCheckoutModal(fullPrice, onConfirm);
+    });
+
+    $basketFooter.append($basketCheckout, $totalPrice);
+    $showcase.append($list, $basketFooter);
   } else {
     const $empty = document.createElement("p");
     $empty.className = "basket-empty";

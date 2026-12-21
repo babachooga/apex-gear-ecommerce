@@ -1,10 +1,10 @@
-.basket-section{
-    background-image: url(../../images/backgrounds/basket-page-background.jpg);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    padding: var(--space-lg) 0;
-    height: 100dvh;
+.basket-section {
+  background-image: url(../../images/backgrounds/basket-page-background.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: var(--space-lg) 0;
+  height: 100dvh;
 }
 
 .basket__container {
@@ -52,10 +52,42 @@
   background: #ff7a45;
 }
 
-.basket-total {
-  margin: var(--space-md) 0 0;
-  padding-top: var(--space-md);
+.basket_footer {
+  padding: 1rem 0;
   border-top: 1px solid #2a2a2a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.checkout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 220px;
+  padding: 14px 28px;
+
+  background-color: var(--color-surface-dark);
+  border: 2px solid #262626;
+
+  color: var(--color-text-inverse);
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: var(--font-weight-black);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.checkout-button:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background-color: var(--color-surface-dark);
+}
+
+.basket-total {
   text-align: right;
   color: var(--color-text-inverse);
   font-size: var(--font-size-lg);
