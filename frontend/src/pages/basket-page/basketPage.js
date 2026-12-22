@@ -11,6 +11,7 @@ import {
 import { openCheckoutModal } from "../checkout-modal/checkoutModal.js";
 
 const message_time = 1000;
+const error_time = 3000;
 
 export async function createBasketSection() {
   const promise = getBasket(localStorage.getItem("token"));
@@ -20,8 +21,8 @@ export async function createBasketSection() {
       return updateBasketSection(basketState.basket);
     },
     onError: (json) => {
-      notify("error", json, message_time);
-      return updateBasketSection();
+      notify("error", json, error_time);
+      return updateBasketSection(basketState.basket);
     },
   });
 }
@@ -69,7 +70,7 @@ function updateBasket() {
       basketState.basket = basketState.basket.updateBasket(json);
     },
     onError: (json) => {
-      notify("error", json, message_time);
+      notify("error", json, error_time);
     },
   });
 }
@@ -95,7 +96,9 @@ function createList(array = [], fullPrice) {
 
     $basketCheckout.addEventListener("click", () => {
       const onConfirm = () => {
-        $basketCheckout.dispatchEvent( new Event(dispatchEventName, { bubbles: true }));
+        $basketCheckout.dispatchEvent(
+          new Event(dispatchEventName, { bubbles: true }),
+        );
       };
       openCheckoutModal(fullPrice, onConfirm);
     });

@@ -287,5 +287,3 @@ The backend CORS configuration allows this local frontend origin.
 ## Author
 
 **Bronislaw Petrenko**
-
-
